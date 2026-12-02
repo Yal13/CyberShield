@@ -1,6 +1,6 @@
 
 from werkzeug.security import generate_password_hash, check_password_hash
-
+import os
 import sqlite3
 import hashlib
 import json
@@ -14,10 +14,18 @@ from contextlib import contextmanager
 # ======================================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATABASE_DIR = BASE_DIR / "database"
-DATABASE_PATH = DATABASE_DIR / "cybershield.db"
+
+# Render persistent disk path; local development uses project database folder.
+DATA_DIR = os.environ.get("CYBERSHIELD_DATA_DIR")
+
+if DATA_DIR:
+    DATABASE_DIR = Path(DATA_DIR)
+else:
+    DATABASE_DIR = BASE_DIR / "database"
 
 DATABASE_DIR.mkdir(parents=True, exist_ok=True)
+
+DATABASE_PATH = DATABASE_DIR / "cybershield.db"
 
 ALLOWED_ROLES = [
     "Admin",

@@ -199,3 +199,22 @@ Cybersecurity Internship Project
 ## 📜 License
 
 This project is available for educational and learning purposes. A formal open-source license can be added separately.
+## 📸 Project Screenshots
+
+### 1. Security Dashboard
+![CyberShield Dashboard](screenshots/dashboard.png)
+
+### 2. Network Monitoring
+![Network Monitor](screenshots/network-monitor.png)
+
+### 3. Threat Analytics
+![Threat Analytics](screenshots/threat-analytics.png)
+
+### 4. Reports and Incident Management
+![Reports and Incidents](screenshots/reports-incidents.png)
+
+### 5. User Management
+![User Management](screenshots/user-management.png)
+
+### 6. Security Audit Log
+![Audit Log](screenshots/audit-log.png)

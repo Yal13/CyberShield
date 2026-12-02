@@ -1,0 +1,827 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield | AI Security Command Center</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<!-- CYBERSHIELD LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+    <div class="login-card">
+        <div class="login-logo">⬡</div>
+        <p class="eyebrow">SECURE ACCESS PORTAL</p>
+        <h1>CyberShield</h1>
+        <p class="login-subtitle">Security Operations Command Center</p>
+
+        <form id="loginForm">
+            <label for="loginEmail">Email Address</label>
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="loginPassword">Password</label>
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" id="loginButton">
+                Sign In Securely
+            </button>
+
+            <p id="loginError" class="login-error"></p>
+        </form>
+
+        <p class="login-footer">Protected by CyberShield Authentication</p>
+    </div>
+</div>
+
+<div class="app-container" id="dashboardApp" style="display:none;">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">⬡</span>
+            <span>CyberShield</span>
+        </div>
+
+        <p class="menu-label">SECURITY OPERATIONS</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">◈ Dashboard</a>
+            <a href="#alerts" class="nav-link">⚠ Security Alerts</a>
+            <a href="#event-history" class="nav-link">▤ Event History</a>
+            <a href="#audit-log" class="nav-link" id="auditLogNavLink">
+                📋 Audit Log
+            </a>
+            <a href="#monitor" class="nav-link">◎ Network Monitor</a>
+            <a href="#analytics" class="nav-link">▥ Threat Analytics</a>
+            <a href="#assistant" class="nav-link">🤖 AI Assistant</a>
+            <a href="#reports" class="nav-link">▤ Reports</a>
+            <a href="#user-management"
+                class="nav-link"
+                id="adminNavLink"
+                style="display:none;">
+                👥 User Management
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="online-indicator"></div>
+            <span>Protection Active</span>
+            <small>CyberShield v2.0</small>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">SECURITY OPERATIONS CENTER</p>
+                <h1>Command Center</h1>
+                <p class="subtitle">
+                    AI-powered threat intelligence and monitoring
+                </p>
+            </div>
+
+            <div class="top-status">
+                <span class="status-dot"></span>
+                ALL SYSTEMS ONLINE
+            </div>
+
+            <div class="top-status">
+    <span class="status-dot"></span>
+    ALL SYSTEMS ONLINE
+</div>
+
+<div class="user-controls">
+    <span id="currentUser">User</span>
+    <span id="currentRole">Viewer</span>
+    <button type="button" id="logoutButton">Logout</button>
+</div>
+        </header>
+
+        <!-- DASHBOARD STATISTICS -->
+        <section id="dashboard" class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-heading">
+                    Total Security Events <span>◈</span>
+                </div>
+                <h2 id="totalEvents">0</h2>
+                <p>Events monitored</p>
+            </div>
+
+            <div class="stat-card threat-card">
+                <div class="stat-heading">
+                    Threats Detected <span>⚠</span>
+                </div>
+                <h2 id="threatsDetected">0</h2>
+                <p>Potential security threats</p>
+            </div>
+
+            <div class="stat-card warning-card">
+                <div class="stat-heading">
+                    Failed Logins <span>⌁</span>
+                </div>
+                <h2 id="failedLogins">0</h2>
+                <p>Unsuccessful login attempts</p>
+            </div>
+
+            <div class="stat-card safe-card">
+                <div class="stat-heading">
+                    System Status <span>✧</span>
+                </div>
+                <h2 id="systemStatus">Healthy</h2>
+                <p>Protection operational</p>
+            </div>
+
+        </section>
+
+        <!-- AI ASSISTANT AND SECURITY OVERVIEW -->
+        <section class="hero-grid">
+
+            <div class="panel ai-panel" id="assistant">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">YOUR SECURITY COMPANION</p>
+                        <h2>Cyber AI Assistant</h2>
+                    </div>
+                    <span class="ai-badge">AI ONLINE</span>
+                </div>
+
+                <div class="robot-area">
+                    <img
+                        src="/static/images/ai-assistant.png"
+                        alt="CyberShield AI Assistant"
+                        class="ai-avatar"
+                    >
+
+                    <div class="robot-message">
+                        <span class="message-dot"></span>
+                        <p id="robotMessage">
+                            Hello! I'm Cyber AI.
+                            Your security monitoring system is active.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ai-footer">
+                    <span>✦ AI monitoring assistant</span>
+                    <span>● Active</span>
+                </div>
+
+            </div>
+
+            <div class="panel threat-summary">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">THREAT INTELLIGENCE</p>
+                        <h2>Security Overview</h2>
+                    </div>
+                    <span class="shield-symbol">🛡️</span>
+                </div>
+
+                <div class="security-score">
+                    <div>
+                        <p>Protection Status</p>
+                        <h2 id="protectionStatus">Protected</h2>
+                    </div>
+
+                    <div class="score-circle">
+                        <span>AI</span>
+                    </div>
+                </div>
+
+                <div class="summary-line">
+                    <span>Threat Detection Engine</span>
+                    <strong class="green-text">ACTIVE</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Network Monitoring</span>
+                    <strong class="green-text">ACTIVE</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>AI Assistant</span>
+                    <strong class="green-text">ONLINE</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- NETWORK MONITOR AND ANALYTICS -->
+        <section class="content-grid">
+
+            <!-- NETWORK MONITOR -->
+            <div class="panel network-panel" id="monitor">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">NETWORK INTELLIGENCE</p>
+                        <h2>Global Network Activity</h2>
+                    </div>
+                    <span class="live-label">● LIVE VIEW</span>
+                </div>
+
+                <div class="globe-container">
+
+                    <canvas id="earthCanvas"></canvas>
+
+                    <div class="globe-overlay">
+                        <span class="globe-status">
+                            <i></i> GLOBAL THREAT MAP
+                        </span>
+
+                        <div class="globe-coordinates">
+                            NETWORK VISUALIZATION
+                        </div>
+                    </div>
+
+                </div>
+
+                <p class="network-note">
+                    Simulated global network visualization –
+                    demonstration data
+                </p>
+
+                <!-- NETWORK TOPOLOGY -->
+                <div class="topology-section">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">INTERNAL NETWORK</p>
+                            <h2>Network Topology</h2>
+                        </div>
+                        <span class="live-label">● SIMULATION</span>
+                    </div>
+
+                    <div class="network-topology">
+
+                        <div class="network-node" data-device="gateway">
+                            <span class="node-icon">🌐</span>
+                            <strong>Gateway</strong>
+                            <small>192.168.1.1</small>
+                            <span class="node-status online">ONLINE</span>
+                        </div>
+
+                        <div class="topology-connector">↕</div>
+
+                        <div class="network-node" data-device="firewall">
+                            <span class="node-icon">🛡️</span>
+                            <strong>Firewall</strong>
+                            <small>Security Layer</small>
+                            <span class="node-status online">ACTIVE</span>
+                        </div>
+
+                        <div class="topology-connector">↕</div>
+
+                        <div class="network-device-row">
+
+                            <div class="network-node" data-device="server">
+                                <span class="node-icon">🖥️</span>
+                                <strong>Server</strong>
+                                <small>192.168.1.100</small>
+                                <span class="node-status online">ONLINE</span>
+                            </div>
+
+                            <div class="network-node" data-device="ids">
+                                <span class="node-icon">🔍</span>
+                                <strong>IDS Monitor</strong>
+                                <small>Threat inspection</small>
+                                <span class="node-status online">ACTIVE</span>
+                            </div>
+
+                            <div class="network-node" data-device="workstation">
+                                <span class="node-icon">💻</span>
+                                <strong>Workstation</strong>
+                                <small>192.168.1.20</small>
+                                <span class="node-status online">ONLINE</span>
+                            </div>
+
+                            <div
+                                class="network-node"
+                                data-device="suspicious-host"
+                                id="suspiciousHostNode"
+                            >
+                                <span class="node-icon">⚠️</span>
+                                <strong>Suspicious Host</strong>
+                                <small>192.168.1.10</small>
+                                <span class="node-status warning">CHECKING</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="network-device-info" id="deviceInfo">
+                        Select a network device to view its details.
+                    </div>
+
+                    <div class="network-legend">
+                        <span><i class="online-dot"></i> Online</span>
+                        <span><i class="warning-dot"></i> Warning</span>
+                        <span><i class="offline-dot"></i> Offline</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ADVANCED ANALYTICS -->
+            <div class="panel analytics-panel" id="analytics">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">SECURITY ANALYTICS</p>
+                        <h2>Login Activity</h2>
+                    </div>
+                    <span class="chart-icon">▥</span>
+                </div>
+
+                <canvas id="eventChart"></canvas>
+
+                <div class="chart-legend">
+                    <span><i class="legend-failed"></i> Failed</span>
+                    <span><i class="legend-success"></i> Successful</span>
+                </div>
+
+                <div class="analytics-divider"></div>
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">THREAT INTELLIGENCE</p>
+                        <h2>Severity Distribution</h2>
+                    </div>
+                </div>
+
+                <canvas id="severityChart"></canvas>
+
+                <div id="severitySummary" class="severity-summary">
+                    Loading severity analysis...
+                </div>
+
+                <div class="analytics-divider"></div>
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">SOURCE ANALYSIS</p>
+                        <h2>Suspicious IP Activity</h2>
+                    </div>
+                </div>
+
+                <div id="ipStatsContainer">
+                    <p class="empty-message">
+                        Loading IP statistics...
+                    </p>
+                </div>
+
+                <div class="analytics-footer">
+                    <span>Data source: Security event logs</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECURITY ALERTS -->
+        <section class="panel alerts-panel" id="alerts">
+
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">REAL-TIME THREAT INTELLIGENCE</p>
+                    <h2>Recent Security Alerts</h2>
+                </div>
+                <span class="live-label">● MONITORING</span>
+            </div>
+
+            <div class="alert-controls">
+
+                <input
+                    type="text"
+                    id="alertSearch"
+                    placeholder="Search IP address or threat..."
+                >
+
+                <select id="severityFilter">
+                    <option value="all">All Severities</option>
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+
+            </div>
+
+            <div id="alertsContainer">
+                <p class="empty-message">
+                    Waiting for security events...
+                </p>
+            </div>
+
+        </section>
+
+        <!-- SECURITY EVENT HISTORY -->
+        <section class="panel event-history-panel" id="event-history">
+
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">DATABASE MONITORING</p>
+                    <h2>Security Event History</h2>
+                    <p class="subtitle">
+                        Stored security events retrieved from SQLite
+                    </p>
+                </div>
+
+                <span class="live-label">● DATABASE CONNECTED</span>
+            </div>
+
+            <div class="event-history-controls">
+
+                <input
+                    type="text"
+                    id="eventSearch"
+                    placeholder="Search IP address or event type..."
+                >
+
+                <select id="eventStatusFilter">
+                    <option value="all">All Events</option>
+                    <option value="failed">Failed Logins</option>
+                    <option value="success">Successful Logins</option>
+                </select>
+
+                <button type="button" id="refreshEventsBtn">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+            <div class="event-history-summary">
+                <span>Total Stored Events:</span>
+                <strong id="eventHistoryCount">Loading...</strong>
+            </div>
+
+            <div class="event-table-wrapper">
+
+                <table class="event-history-table">
+
+                    <thead>
+                        <tr>
+                            <th>IP Address</th>
+                            <th>Event Type</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="eventHistoryBody">
+                        <tr>
+                            <td colspan="4">
+                                Loading security events...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- REPORTS & INCIDENT MANAGEMENT -->
+        <section class="panel reports-panel" id="reports">
+
+            <div class="panel-heading">
+
+                <div>
+                    <p class="eyebrow">SECURITY OPERATIONS</p>
+                    <h2>Reports & Incident Management</h2>
+                    <p class="subtitle">
+                        Security event reports and incident tracking
+                    </p>
+                </div>
+
+                <span class="live-label">● REPORT CENTER</span>
+
+            </div>
+
+            <!-- REPORT STATISTICS -->
+            <div class="report-stats-grid">
+
+                <div class="report-stat-card">
+                    <span>Total Events</span>
+                    <h3 id="reportTotalEvents">0</h3>
+                </div>
+
+                <div class="report-stat-card">
+                    <span>Detected Threats</span>
+                    <h3 id="reportThreats">0</h3>
+                </div>
+
+                <div class="report-stat-card">
+                    <span>Critical Incidents</span>
+                    <h3 id="reportCritical">0</h3>
+                </div>
+
+                <div class="report-stat-card">
+                    <span>Failed Logins</span>
+                    <h3 id="reportFailedLogins">0</h3>
+                </div>
+
+            </div>
+
+            <!-- REPORT GENERATOR -->
+            <div class="report-generator">
+
+                <div>
+                    <p class="eyebrow">AUTOMATED REPORT GENERATOR</p>
+
+                    <h3>Security Activity Report</h3>
+
+                    <p>
+                        Generate a report using the currently loaded
+                        security event data.
+                    </p>
+
+                    <small id="reportGeneratedAt">
+                        No report generated yet.
+                    </small>
+                </div>
+
+            <div class="report-actions">
+
+                <button type="button" id="generateReportBtn">
+                    ✦ Generate Report
+                </button>
+
+                <button type="button" id="exportReportBtn">
+                    ↓ Export CSV
+                </button>
+
+                <button type="button" id="downloadPdfBtn">
+                    📄 Download PDF Report
+                </button>
+
+            </div>    
+
+            </div>
+
+            <!-- REPORT PREVIEW -->
+            <div id="reportPreview" class="report-preview">
+                Your security report preview will appear here.
+            </div>
+
+            <!-- INCIDENT MANAGEMENT -->
+            <div class="incident-management">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <p class="eyebrow">THREAT RESPONSE CENTER</p>
+                        <h2>Incident Register</h2>
+                    </div>
+
+                    <span class="live-label">● TRACKING</span>
+
+                </div>
+
+                <p class="incident-description">
+                    Review detected incidents, update their investigation
+                    status and record response notes.
+                </p>
+
+                <div id="incidentSummary" class="incident-summary">
+                    Loading incident information...
+                </div>
+
+                <div id="incidentsContainer">
+                    <p class="empty-message">
+                        Loading incidents...
+                    </p>
+                </div>
+
+            </div>
+
+            <p class="report-disclaimer">
+                Data source: Simulated security event logs.
+                Incident updates and event records are stored in SQLite.
+            </p>
+
+        </section>
+        
+<!-- ==========================================
+     ADMIN USER MANAGEMENT
+========================================== -->
+
+<section class="panel user-management-panel"
+         id="user-management"
+         style="display:none;">
+
+    <div class="panel-heading">
+        <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h2>User Management</h2>
+            <p class="subtitle">
+                Manage CyberShield system users and access roles
+            </p>
+        </div>
+
+        <span class="live-label">● ADMIN CONTROL</span>
+    </div>
+
+    <!-- USER STATISTICS -->
+    <div class="report-stats-grid">
+
+        <div class="report-stat-card">
+            <span>Total Users</span>
+            <h3 id="totalUsers">0</h3>
+        </div>
+
+        <div class="report-stat-card">
+            <span>Administrators</span>
+            <h3 id="adminCount">0</h3>
+        </div>
+
+        <div class="report-stat-card">
+            <span>Security Analysts</span>
+            <h3 id="analystCount">0</h3>
+        </div>
+
+        <div class="report-stat-card">
+            <span>Viewers</span>
+            <h3 id="viewerCount">0</h3>
+        </div>
+
+    </div>
+
+    <!-- CREATE USER -->
+    <div class="report-generator">
+
+        <div>
+            <p class="eyebrow">ACCOUNT MANAGEMENT</p>
+            <h3>Create New User</h3>
+            <p>Add a new user and assign their system permissions.</p>
+        </div>
+
+        <span class="shield-symbol">👤</span>
+
+    </div>
+
+    <form id="createUserForm" class="user-create-form">
+
+        <div class="user-form-grid">
+
+            <div>
+                <label for="newUserName">Full Name</label>
+                <input
+                    type="text"
+                    id="newUserName"
+                    placeholder="Enter full name"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="newUserEmail">Email Address</label>
+                <input
+                    type="email"
+                    id="newUserEmail"
+                    placeholder="Enter email address"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="newUserPassword">Password</label>
+                <input
+                    type="password"
+                    id="newUserPassword"
+                    placeholder="Minimum 8 characters"
+                    minlength="8"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="newUserRole">User Role</label>
+                <select id="newUserRole" required>
+                    <option value="">Select role</option>
+                    <option value="Admin">Admin</option>
+                    <option value="Security Analyst">Security Analyst</option>
+                    <option value="Viewer">Viewer</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" id="createUserButton">
+            + Create User
+        </button>
+
+        <p id="userFormMessage" role="status"></p>
+
+    </form>
+
+    <!-- REGISTERED USERS -->
+    <div class="incident-management">
+
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">ACCESS DIRECTORY</p>
+                <h2>Registered Users</h2>
+            </div>
+
+            <button type="button" id="refreshUsersBtn">
+                ↻ Refresh
+            </button>
+        </div>
+
+        <div class="event-table-wrapper">
+
+            <table class="event-history-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+
+                <tbody id="usersTableBody">
+                    <tr>
+                        <td colspan="5">Loading users...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="panel" id="audit-log">
+
+    <h2>📋 Security Audit Log</h2>
+    <p>Track user activities and security-related actions.</p>
+
+    <button id="refreshAuditBtn">↻ Refresh Logs</button>
+
+    <div style="overflow-x:auto; margin-top:20px;">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>User</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                    <th>Details</th>
+                    <th>IP Address</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+
+            <tbody id="auditLogsTableBody">
+                <tr>
+                    <td colspan="7">Loading audit logs...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+        <!-- FOOTER -->
+        <footer>
+            CYBERSHIELD © 2026 |
+            AI-POWERED SECURITY OPERATIONS CENTER
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT FILES -->
+<script type="module" src="/static/globe.js"></script>
+<script src="/static/script.js"></script>
+
+</body>
+</html>

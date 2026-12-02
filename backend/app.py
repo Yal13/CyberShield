@@ -100,7 +100,50 @@ app.config.update(
     ),
     PERMANENT_SESSION_LIFETIME=timedelta(minutes=30)
 )
+# ======================================================
+# CYBERSHIELD - INITIAL ADMIN SETUP FOR DEPLOYMENT
+# ======================================================
 
+def initialize_deployment_admin():
+
+    admin_name = os.environ.get("CYBERSHIELD_ADMIN_NAME", "").strip()
+    admin_email = os.environ.get("CYBERSHIELD_ADMIN_EMAIL", "").strip()
+    admin_password = os.environ.get("CYBERSHIELD_ADMIN_PASSWORD", "")
+
+    # Do not create an account without all required settings.
+    if not admin_name or not admin_email or not admin_password:
+        print("Deployment Admin setup skipped: credentials not configured.")
+        return
+
+    try:
+        existing_users = get_users()
+
+        admin_exists = any(
+            user.get("role") == "Admin"
+            for user in existing_users
+        )
+
+        if admin_exists:
+            print("CyberShield Admin account already exists.")
+            return
+
+        success, message = create_user(
+            admin_name,
+            admin_email,
+            admin_password,
+            "Admin"
+        )
+
+        if success:
+            print("CyberShield deployment Admin created successfully.")
+        else:
+            print("Deployment Admin setup failed:", message)
+
+    except Exception as error:
+        print("Deployment Admin setup error:", error)
+
+
+initialize_deployment_admin()
 
 # ======================================================
 # ROLE-BASED ACCESS CONTROL

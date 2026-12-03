@@ -7,7 +7,7 @@ from flask import (
     send_file,
     session
 )
-
+from network_monitor import network_monitor
 from pathlib import Path
 from collections import defaultdict
 from functools import wraps
@@ -1345,6 +1345,66 @@ def api_audit_logs():
         "success": True,
         "logs": logs
     })
+
+# ======================================================
+# CYBERSHIELD - LIVE NETWORK MONITORING API
+# ======================================================
+
+@app.route("/api/network-monitor/status", methods=["GET"])
+@login_required
+def network_monitor_status():
+    return jsonify({
+        "success": True,
+        "status": network_monitor.get_status()
+    })
+
+
+@app.route("/api/network-monitor/start", methods=["POST"])
+@login_required
+@roles_required("Admin", "Security Analyst")
+def start_network_monitor():
+    success, message = network_monitor.start()
+
+    if success:
+        record_audit("NETWORK_MONITOR_STARTED", message)
+
+    return jsonify({
+        "success": success,
+        "message": message,
+        "status": network_monitor.get_status()
+    }), 200 if success else 400
+
+
+@app.route("/api/network-monitor/stop", methods=["POST"])
+@login_required
+@roles_required("Admin", "Security Analyst")
+def stop_network_monitor():
+    success, message = network_monitor.stop()
+
+    if success:
+        record_audit("NETWORK_MONITOR_STOPPED", message)
+
+    return jsonify({
+        "success": success,
+        "message": message,
+        "status": network_monitor.get_status()
+    }), 200 if success else 400
+
+
+@app.route("/api/network-monitor/events", methods=["GET"])
+@login_required
+def network_monitor_events():
+    try:
+        limit = int(request.args.get("limit", 100))
+        limit = max(1, min(limit, 500))
+    except (TypeError, ValueError):
+        limit = 100
+
+    return jsonify({
+        "success": True,
+        "events": network_monitor.get_events(limit)
+    })
+
 if __name__ == "__main__":
 
     print("======================================")

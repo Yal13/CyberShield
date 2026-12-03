@@ -2004,7 +2004,24 @@ function configureRoleAccess(user) {
     if (auditSection) {
         auditSection.style.display = isAdmin ? "block" : "none";
     }
+        // LIVE NETWORK MONITOR ROLE ACCESS
 
+    const startMonitorBtn = document.getElementById("startPacketMonitor");
+    const stopMonitorBtn = document.getElementById("stopPacketMonitor");
+
+    const canControlMonitor =
+        user.role === "Admin" ||
+        user.role === "Security Analyst";
+
+    if (startMonitorBtn) {
+        startMonitorBtn.style.display =
+            canControlMonitor ? "" : "none";
+    }
+
+    if (stopMonitorBtn) {
+        stopMonitorBtn.style.display =
+            canControlMonitor ? "" : "none";
+    }
     console.log("Current role:", user.role);
 }
 
@@ -2085,3 +2102,309 @@ if (typeof currentLoggedInUser !== "undefined" &&
 }
 
 console.log("CyberShield Audit Log Module Loaded");
+
+// ======================================================
+// CYBERSHIELD - LIVE NETWORK PACKET MONITOR
+// ======================================================
+
+(function () {
+
+    const startBtn = document.getElementById("startPacketMonitor");
+    const stopBtn = document.getElementById("stopPacketMonitor");
+    const refreshBtn = document.getElementById("refreshPacketMonitor");
+
+    const statusLabel = document.getElementById("packetMonitorStatus");
+    const messageLabel = document.getElementById("packetMonitorMessage");
+
+    const totalPackets = document.getElementById("liveTotalPackets");
+    const totalBytes = document.getElementById("liveTotalBytes");
+
+    const tcpPackets = document.getElementById("liveTcpPackets");
+    const udpPackets = document.getElementById("liveUdpPackets");
+    const icmpPackets = document.getElementById("liveIcmpPackets");
+
+    const protocolStats = document.getElementById("liveProtocolStats");
+    const sourceStats = document.getElementById("liveSourceStats");
+    const portStats = document.getElementById("livePortStats");
+
+    const packetTable = document.getElementById("livePacketTableBody");
+
+    if (!startBtn || !stopBtn || !refreshBtn) {
+        console.warn("Live Network Monitor HTML elements not found.");
+        return;
+    }
+
+    let monitorTimer = null;
+    let requestInProgress = false;
+
+    function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + " B";
+        if (bytes < 1024 * 1024) {
+            return (bytes / 1024).toFixed(2) + " KB";
+        }
+        return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function showMessage(message) {
+        messageLabel.textContent = message;
+    }
+
+    function renderStatistics(status) {
+
+        const protocols = status.protocols || {};
+        const sources = status.top_sources || {};
+        const ports = status.top_ports || {};
+
+        totalPackets.textContent =
+            Number(status.total_packets || 0).toLocaleString();
+
+        totalBytes.textContent =
+            formatBytes(Number(status.total_bytes || 0));
+
+        tcpPackets.textContent = protocols.TCP || 0;
+        udpPackets.textContent = protocols.UDP || 0;
+        icmpPackets.textContent = protocols.ICMP || 0;
+
+        protocolStats.replaceChildren();
+
+        const protocolEntries = Object.entries(protocols);
+
+        if (protocolEntries.length === 0) {
+            protocolStats.textContent = "No protocol data available.";
+        } else {
+            protocolEntries.forEach(([name, count]) => {
+                const item = document.createElement("p");
+                item.textContent = name + ": " + count + " packets";
+                protocolStats.appendChild(item);
+            });
+        }
+
+        sourceStats.replaceChildren();
+
+        const sourceEntries = Object.entries(sources);
+
+        if (sourceEntries.length === 0) {
+            sourceStats.textContent = "No source data available.";
+        } else {
+            sourceEntries.forEach(([ip, count]) => {
+                const item = document.createElement("p");
+                item.textContent = ip + " — " + count + " packets";
+                sourceStats.appendChild(item);
+            });
+        }
+
+        portStats.replaceChildren();
+
+        const portEntries = Object.entries(ports);
+
+        if (portEntries.length === 0) {
+            portStats.textContent = "No port data available.";
+        } else {
+            portEntries.forEach(([port, count]) => {
+                const item = document.createElement("p");
+                item.textContent = "Port " + port + " — " + count + " packets";
+                portStats.appendChild(item);
+            });
+        }
+
+        updateMonitorControls(Boolean(status.running));
+    }
+
+    function updateMonitorControls(running) {
+
+        statusLabel.textContent = running
+            ? "● MONITORING"
+            : "● STOPPED";
+
+        statusLabel.style.color = running ? "#00dc96" : "#ff647c";
+
+        startBtn.disabled = running || requestInProgress;
+        stopBtn.disabled = !running || requestInProgress;
+    }
+
+    async function loadPacketEvents() {
+
+        try {
+            const response = await fetch(
+                "/api/network-monitor/events?limit=100"
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to load packet events.");
+            }
+
+            packetTable.replaceChildren();
+
+            if (!data.events || data.events.length === 0) {
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+
+                cell.colSpan = 7;
+                cell.className = "empty-packets";
+                cell.textContent = "No packets captured yet.";
+
+                row.appendChild(cell);
+                packetTable.appendChild(row);
+                return;
+            }
+
+            data.events.forEach(event => {
+
+                const row = document.createElement("tr");
+
+                const timestamp = event.timestamp
+                    ? new Date(event.timestamp).toLocaleTimeString()
+                    : "Unknown";
+
+                const values = [
+                    timestamp,
+                    event.source_ip || "-",
+                    event.destination_ip || "-",
+                    event.protocol || "-",
+                    event.source_port ?? "-",
+                    event.destination_port ?? "-",
+                    (event.packet_size ?? 0) + " B"
+                ];
+
+                values.forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.textContent = String(value);
+                    row.appendChild(cell);
+                });
+
+                packetTable.appendChild(row);
+            });
+
+        } catch (error) {
+            console.error("Packet events error:", error);
+            showMessage(error.message);
+        }
+    }
+
+    async function refreshPacketMonitor() {
+
+        try {
+
+            const response = await fetch(
+                "/api/network-monitor/status"
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to get monitor status.");
+            }
+
+            renderStatistics(data.status);
+
+            await loadPacketEvents();
+
+        } catch (error) {
+
+            console.error("Network monitor error:", error);
+            showMessage(error.message);
+
+        }
+    }
+
+    async function startMonitoring() {
+
+        if (requestInProgress) return;
+
+        requestInProgress = true;
+        updateMonitorControls(false);
+        showMessage("Starting live packet monitoring...");
+
+        try {
+
+            const response = await fetch(
+                "/api/network-monitor/start",
+                { method: "POST" }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to start monitoring.");
+            }
+
+            renderStatistics(data.status);
+            showMessage(data.message);
+
+            await refreshPacketMonitor();
+
+        } catch (error) {
+
+            showMessage(error.message);
+            console.error("Start monitoring error:", error);
+
+        } finally {
+
+            requestInProgress = false;
+            await refreshPacketMonitor();
+
+        }
+    }
+
+    async function stopMonitoring() {
+
+        if (requestInProgress) return;
+
+        requestInProgress = true;
+        updateMonitorControls(true);
+        showMessage("Stopping live packet monitoring...");
+
+        try {
+
+            const response = await fetch(
+                "/api/network-monitor/stop",
+                { method: "POST" }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to stop monitoring.");
+            }
+
+            renderStatistics(data.status);
+            showMessage(data.message);
+
+            await loadPacketEvents();
+
+        } catch (error) {
+
+            showMessage(error.message);
+            console.error("Stop monitoring error:", error);
+
+        } finally {
+
+            requestInProgress = false;
+            await refreshPacketMonitor();
+
+        }
+    }
+
+    startBtn.addEventListener("click", startMonitoring);
+    stopBtn.addEventListener("click", stopMonitoring);
+    refreshBtn.addEventListener("click", refreshPacketMonitor);
+
+    // Refresh status and packet events every 2 seconds.
+    function startRefreshTimer() {
+        if (monitorTimer) return;
+
+        monitorTimer = setInterval(
+            refreshPacketMonitor,
+            2000
+        );
+    }
+
+    // Initial status check.
+    refreshPacketMonitor();
+    startRefreshTimer();
+
+    console.log("CyberShield Live Network Monitor initialized.");
+
+})();

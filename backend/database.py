@@ -115,6 +115,28 @@ def initialize_database():
                 ip_address TEXT,
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP
             );
+
+            CREATE TABLE IF NOT EXISTS network_packets (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                captured_at TEXT NOT NULL,
+                source_ip TEXT NOT NULL,
+                destination_ip TEXT NOT NULL,
+                protocol TEXT NOT NULL,
+                source_port INTEGER,
+                destination_port INTEGER,
+                packet_size INTEGER NOT NULL,
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_network_packets_captured_at
+            ON network_packets(captured_at);
+
+            CREATE INDEX IF NOT EXISTS idx_network_packets_source_ip
+            ON network_packets(source_ip);
+
+            CREATE INDEX IF NOT EXISTS idx_network_packets_destination_ip
+            ON network_packets(destination_ip);
+
         """)
 
     print("CyberShield SQLite database initialized!")
@@ -501,3 +523,103 @@ def get_audit_logs(limit=200):
 
 
 initialize_database()
+# ======================================================
+# LIVE NETWORK PACKET DATABASE FUNCTIONS
+# ======================================================
+
+def save_network_packets(packets):
+    if not packets:
+        return 0
+
+    saved_count = 0
+
+    with database_connection() as connection:
+        for packet in packets:
+            connection.execute("""
+                INSERT INTO network_packets (
+                    captured_at,
+                    source_ip,
+                    destination_ip,
+                    protocol,
+                    source_port,
+                    destination_port,
+                    packet_size
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+            """, (
+                packet.get("timestamp"),
+                packet.get("source_ip"),
+                packet.get("destination_ip"),
+                packet.get("protocol"),
+                packet.get("source_port"),
+                packet.get("destination_port"),
+                packet.get("packet_size", 0)
+            ))
+
+            saved_count += 1
+
+    return saved_count
+
+
+def get_network_packets(limit=500):
+    limit = max(1, min(int(limit), 5000))
+
+    with database_connection() as connection:
+        records = connection.execute("""
+            SELECT
+                id,
+                captured_at AS timestamp,
+                source_ip,
+                destination_ip,
+                protocol,
+                source_port,
+                destination_port,
+                packet_size
+            FROM network_packets
+            ORDER BY id DESC
+            LIMIT ?
+        """, (limit,)).fetchall()
+
+    return [dict(record) for record in records]
+
+
+def get_network_packet_statistics():
+    with database_connection() as connection:
+        total = connection.execute("""
+            SELECT COUNT(*) FROM network_packets
+        """).fetchone()[0]
+
+        protocols = connection.execute("""
+            SELECT protocol, COUNT(*) AS total
+            FROM network_packets
+            GROUP BY protocol
+        """).fetchall()
+
+        sources = connection.execute("""
+            SELECT source_ip, COUNT(*) AS total
+            FROM network_packets
+            GROUP BY source_ip
+            ORDER BY total DESC
+            LIMIT 10
+        """).fetchall()
+
+        destinations = connection.execute("""
+            SELECT destination_ip, COUNT(*) AS total
+            FROM network_packets
+            GROUP BY destination_ip
+            ORDER BY total DESC
+            LIMIT 10
+        """).fetchall()
+
+    return {
+        "total_packets": total,
+        "protocols": {
+            row["protocol"]: row["total"] for row in protocols
+        },
+        "top_sources": {
+            row["source_ip"]: row["total"] for row in sources
+        },
+        "top_destinations": {
+            row["destination_ip"]: row["total"] for row in destinations
+        }
+    }

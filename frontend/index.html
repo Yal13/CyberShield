@@ -20,20 +20,12 @@
 
         <form id="loginForm">
             <label for="loginEmail">Email Address</label>
-            <input
-                type="email"
-                id="loginEmail"
-                placeholder="Enter your email"
-                required
-            >
+            <input type="email" id="loginEmail"
+                   placeholder="Enter your email" required>
 
             <label for="loginPassword">Password</label>
-            <input
-                type="password"
-                id="loginPassword"
-                placeholder="Enter your password"
-                required
-            >
+            <input type="password" id="loginPassword"
+                   placeholder="Enter your password" required>
 
             <button type="submit" id="loginButton">
                 Sign In Securely
@@ -42,7 +34,9 @@
             <p id="loginError" class="login-error"></p>
         </form>
 
-        <p class="login-footer">Protected by CyberShield Authentication</p>
+        <p class="login-footer">
+            Protected by CyberShield Authentication
+        </p>
     </div>
 </div>
 
@@ -50,6 +44,7 @@
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
+
         <div class="brand">
             <span class="brand-icon">⬡</span>
             <span>CyberShield</span>
@@ -61,17 +56,20 @@
             <a href="#dashboard" class="nav-link active">◈ Dashboard</a>
             <a href="#alerts" class="nav-link">⚠ Security Alerts</a>
             <a href="#event-history" class="nav-link">▤ Event History</a>
+
             <a href="#audit-log" class="nav-link" id="auditLogNavLink">
                 📋 Audit Log
             </a>
+
             <a href="#monitor" class="nav-link">◎ Network Monitor</a>
             <a href="#analytics" class="nav-link">▥ Threat Analytics</a>
             <a href="#assistant" class="nav-link">🤖 AI Assistant</a>
             <a href="#reports" class="nav-link">▤ Reports</a>
+
             <a href="#user-management"
-                class="nav-link"
-                id="adminNavLink"
-                style="display:none;">
+               class="nav-link"
+               id="adminNavLink"
+               style="display:none;">
                 👥 User Management
             </a>
         </nav>
@@ -81,6 +79,7 @@
             <span>Protection Active</span>
             <small>CyberShield v2.0</small>
         </div>
+
     </aside>
 
     <!-- MAIN CONTENT -->
@@ -88,6 +87,7 @@
 
         <!-- HEADER -->
         <header class="topbar">
+
             <div>
                 <p class="eyebrow">SECURITY OPERATIONS CENTER</p>
                 <h1>Command Center</h1>
@@ -101,16 +101,12 @@
                 ALL SYSTEMS ONLINE
             </div>
 
-            <div class="top-status">
-    <span class="status-dot"></span>
-    ALL SYSTEMS ONLINE
-</div>
+            <div class="user-controls">
+                <span id="currentUser">User</span>
+                <span id="currentRole">Viewer</span>
+                <button type="button" id="logoutButton">Logout</button>
+            </div>
 
-<div class="user-controls">
-    <span id="currentUser">User</span>
-    <span id="currentRole">Viewer</span>
-    <button type="button" id="logoutButton">Logout</button>
-</div>
         </header>
 
         <!-- DASHBOARD STATISTICS -->
@@ -153,6 +149,7 @@
         <!-- AI ASSISTANT AND SECURITY OVERVIEW -->
         <section class="hero-grid">
 
+            <!-- AI ASSISTANT -->
             <div class="panel ai-panel" id="assistant">
 
                 <div class="panel-heading">
@@ -164,11 +161,10 @@
                 </div>
 
                 <div class="robot-area">
-                    <img
-                        src="/static/images/ai-assistant.png"
-                        alt="CyberShield AI Assistant"
-                        class="ai-avatar"
-                    >
+
+                    <img src="/static/images/ai-assistant.png"
+                         alt="CyberShield AI Assistant"
+                         class="ai-avatar">
 
                     <div class="robot-message">
                         <span class="message-dot"></span>
@@ -177,6 +173,7 @@
                             Your security monitoring system is active.
                         </p>
                     </div>
+
                 </div>
 
                 <div class="ai-footer">
@@ -186,6 +183,7 @@
 
             </div>
 
+            <!-- SECURITY OVERVIEW -->
             <div class="panel threat-summary">
 
                 <div class="panel-heading">
@@ -240,6 +238,7 @@
                     <span class="live-label">● LIVE VIEW</span>
                 </div>
 
+                <!-- GLOBE -->
                 <div class="globe-container">
 
                     <canvas id="earthCanvas"></canvas>
@@ -315,11 +314,9 @@
                                 <span class="node-status online">ONLINE</span>
                             </div>
 
-                            <div
-                                class="network-node"
-                                data-device="suspicious-host"
-                                id="suspiciousHostNode"
-                            >
+                            <div class="network-node"
+                                 data-device="suspicious-host"
+                                 id="suspiciousHostNode">
                                 <span class="node-icon">⚠️</span>
                                 <strong>Suspicious Host</strong>
                                 <small>192.168.1.10</small>
@@ -330,10 +327,12 @@
 
                     </div>
 
+                    <!-- DEVICE INFORMATION -->
                     <div class="network-device-info" id="deviceInfo">
                         Select a network device to view its details.
                     </div>
 
+                    <!-- NETWORK LEGEND -->
                     <div class="network-legend">
                         <span><i class="online-dot"></i> Online</span>
                         <span><i class="warning-dot"></i> Warning</span>
@@ -341,8 +340,162 @@
                     </div>
 
                 </div>
+                <!-- END NETWORK TOPOLOGY -->
+
+                <!-- =====================================
+                     LIVE PACKET MONITORING
+                ====================================== -->
+
+                <div class="live-packet-section">
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">REAL-TIME NETWORK INTELLIGENCE</p>
+                            <h2>Live Packet Monitoring</h2>
+                        </div>
+
+                        <span id="packetMonitorStatus" class="live-label">
+                            ● STOPPED
+                        </span>
+                    </div>
+
+                    <p class="network-note">
+                        Real-time network traffic captured by the
+                        local CyberShield sensor.
+                    </p>
+
+                    <!-- MONITORING BUTTONS -->
+                    <div class="packet-controls">
+
+                        <button type="button"
+                                id="startPacketMonitor"
+                                class="packet-btn start-btn">
+                            ▶ Start Monitoring
+                        </button>
+
+                        <button type="button"
+                                id="stopPacketMonitor"
+                                class="packet-btn stop-btn"
+                                disabled>
+                            ■ Stop Monitoring
+                        </button>
+
+                        <button type="button"
+                                id="refreshPacketMonitor"
+                                class="packet-btn refresh-btn">
+                            ↻ Refresh
+                        </button>
+
+                    </div>
+
+                    <p id="packetMonitorMessage" class="packet-message">
+                        Monitoring is stopped.
+                        Start monitoring to capture live packets.
+                    </p>
+
+                    <!-- PACKET STATISTICS -->
+                    <div class="packet-stat-grid">
+
+                        <div class="packet-stat-card">
+                            <span>Total Packets</span>
+                            <strong id="liveTotalPackets">0</strong>
+                        </div>
+
+                        <div class="packet-stat-card">
+                            <span>Total Bytes</span>
+                            <strong id="liveTotalBytes">0 B</strong>
+                        </div>
+
+                        <div class="packet-stat-card">
+                            <span>TCP Packets</span>
+                            <strong id="liveTcpPackets">0</strong>
+                        </div>
+
+                        <div class="packet-stat-card">
+                            <span>UDP Packets</span>
+                            <strong id="liveUdpPackets">0</strong>
+                        </div>
+
+                        <div class="packet-stat-card">
+                            <span>ICMP Packets</span>
+                            <strong id="liveIcmpPackets">0</strong>
+                        </div>
+
+                    </div>
+
+                    <!-- PACKET ANALYSIS -->
+                    <div class="packet-analysis-grid">
+
+                        <div class="packet-analysis-card">
+                            <h3>Protocol Distribution</h3>
+                            <div id="liveProtocolStats">
+                                No packet data available.
+                            </div>
+                        </div>
+
+                        <div class="packet-analysis-card">
+                            <h3>Top Source IP Addresses</h3>
+                            <div id="liveSourceStats">
+                                No source data available.
+                            </div>
+                        </div>
+
+                        <div class="packet-analysis-card">
+                            <h3>Top Destination Ports</h3>
+                            <div id="livePortStats">
+                                No port data available.
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- CAPTURED PACKET TABLE -->
+                    <div class="packet-table-card">
+
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow">NETWORK TRAFFIC</p>
+                                <h2>Captured Packets</h2>
+                            </div>
+
+                            <span class="live-label">● LIVE FEED</span>
+                        </div>
+
+                        <div class="packet-table-wrapper">
+
+                            <table class="packet-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Time</th>
+                                        <th>Source IP</th>
+                                        <th>Destination IP</th>
+                                        <th>Protocol</th>
+                                        <th>Source Port</th>
+                                        <th>Destination Port</th>
+                                        <th>Size</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="livePacketTableBody">
+                                    <tr>
+                                        <td colspan="7" class="empty-packets">
+                                            No packets captured yet.
+                                        </td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                <!-- END LIVE PACKET MONITORING -->
 
             </div>
+            <!-- END NETWORK MONITOR -->
 
             <!-- ADVANCED ANALYTICS -->
             <div class="panel analytics-panel" id="analytics">
@@ -413,11 +566,9 @@
 
             <div class="alert-controls">
 
-                <input
-                    type="text"
-                    id="alertSearch"
-                    placeholder="Search IP address or threat..."
-                >
+                <input type="text"
+                       id="alertSearch"
+                       placeholder="Search IP address or threat...">
 
                 <select id="severityFilter">
                     <option value="all">All Severities</option>
@@ -454,11 +605,9 @@
 
             <div class="event-history-controls">
 
-                <input
-                    type="text"
-                    id="eventSearch"
-                    placeholder="Search IP address or event type..."
-                >
+                <input type="text"
+                       id="eventSearch"
+                       placeholder="Search IP address or event type...">
 
                 <select id="eventStatusFilter">
                     <option value="all">All Events</option>
@@ -508,7 +657,6 @@
         <section class="panel reports-panel" id="reports">
 
             <div class="panel-heading">
-
                 <div>
                     <p class="eyebrow">SECURITY OPERATIONS</p>
                     <h2>Reports & Incident Management</h2>
@@ -518,7 +666,6 @@
                 </div>
 
                 <span class="live-label">● REPORT CENTER</span>
-
             </div>
 
             <!-- REPORT STATISTICS -->
@@ -551,7 +698,6 @@
 
                 <div>
                     <p class="eyebrow">AUTOMATED REPORT GENERATOR</p>
-
                     <h3>Security Activity Report</h3>
 
                     <p>
@@ -564,21 +710,21 @@
                     </small>
                 </div>
 
-            <div class="report-actions">
+                <div class="report-actions">
 
-                <button type="button" id="generateReportBtn">
-                    ✦ Generate Report
-                </button>
+                    <button type="button" id="generateReportBtn">
+                        ✦ Generate Report
+                    </button>
 
-                <button type="button" id="exportReportBtn">
-                    ↓ Export CSV
-                </button>
+                    <button type="button" id="exportReportBtn">
+                        ↓ Export CSV
+                    </button>
 
-                <button type="button" id="downloadPdfBtn">
-                    📄 Download PDF Report
-                </button>
+                    <button type="button" id="downloadPdfBtn">
+                        📄 Download PDF Report
+                    </button>
 
-            </div>    
+                </div>
 
             </div>
 
@@ -591,14 +737,12 @@
             <div class="incident-management">
 
                 <div class="panel-heading">
-
                     <div>
                         <p class="eyebrow">THREAT RESPONSE CENTER</p>
                         <h2>Incident Register</h2>
                     </div>
 
                     <span class="live-label">● TRACKING</span>
-
                 </div>
 
                 <p class="incident-description">
@@ -624,191 +768,194 @@
             </p>
 
         </section>
-        
-<!-- ==========================================
-     ADMIN USER MANAGEMENT
-========================================== -->
 
-<section class="panel user-management-panel"
-         id="user-management"
-         style="display:none;">
+        <!-- ADMIN USER MANAGEMENT -->
+        <section class="panel user-management-panel"
+                 id="user-management"
+                 style="display:none;">
 
-    <div class="panel-heading">
-        <div>
-            <p class="eyebrow">ADMINISTRATION</p>
-            <h2>User Management</h2>
-            <p class="subtitle">
-                Manage CyberShield system users and access roles
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">ADMINISTRATION</p>
+                    <h2>User Management</h2>
+                    <p class="subtitle">
+                        Manage CyberShield system users and access roles
+                    </p>
+                </div>
+
+                <span class="live-label">● ADMIN CONTROL</span>
+            </div>
+
+            <!-- USER STATISTICS -->
+            <div class="report-stats-grid">
+
+                <div class="report-stat-card">
+                    <span>Total Users</span>
+                    <h3 id="totalUsers">0</h3>
+                </div>
+
+                <div class="report-stat-card">
+                    <span>Administrators</span>
+                    <h3 id="adminCount">0</h3>
+                </div>
+
+                <div class="report-stat-card">
+                    <span>Security Analysts</span>
+                    <h3 id="analystCount">0</h3>
+                </div>
+
+                <div class="report-stat-card">
+                    <span>Viewers</span>
+                    <h3 id="viewerCount">0</h3>
+                </div>
+
+            </div>
+
+            <!-- CREATE USER -->
+            <div class="report-generator">
+
+                <div>
+                    <p class="eyebrow">ACCOUNT MANAGEMENT</p>
+                    <h3>Create New User</h3>
+                    <p>
+                        Add a new user and assign their system permissions.
+                    </p>
+                </div>
+
+                <span class="shield-symbol">👤</span>
+
+            </div>
+
+            <form id="createUserForm" class="user-create-form">
+
+                <div class="user-form-grid">
+
+                    <div>
+                        <label for="newUserName">Full Name</label>
+                        <input type="text"
+                               id="newUserName"
+                               placeholder="Enter full name"
+                               required>
+                    </div>
+
+                    <div>
+                        <label for="newUserEmail">Email Address</label>
+                        <input type="email"
+                               id="newUserEmail"
+                               placeholder="Enter email address"
+                               required>
+                    </div>
+
+                    <div>
+                        <label for="newUserPassword">Password</label>
+                        <input type="password"
+                               id="newUserPassword"
+                               placeholder="Minimum 8 characters"
+                               minlength="8"
+                               required>
+                    </div>
+
+                    <div>
+                        <label for="newUserRole">User Role</label>
+                        <select id="newUserRole" required>
+                            <option value="">Select role</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Security Analyst">Security Analyst</option>
+                            <option value="Viewer">Viewer</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" id="createUserButton">
+                    + Create User
+                </button>
+
+                <p id="userFormMessage" role="status"></p>
+
+            </form>
+
+            <!-- REGISTERED USERS -->
+            <div class="incident-management">
+
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">ACCESS DIRECTORY</p>
+                        <h2>Registered Users</h2>
+                    </div>
+
+                    <button type="button" id="refreshUsersBtn">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <div class="event-table-wrapper">
+
+                    <table class="event-history-table">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Created At</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="usersTableBody">
+                            <tr>
+                                <td colspan="5">Loading users...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECURITY AUDIT LOG -->
+        <section class="panel" id="audit-log">
+
+            <h2>📋 Security Audit Log</h2>
+
+            <p>
+                Track user activities and security-related actions.
             </p>
-        </div>
 
-        <span class="live-label">● ADMIN CONTROL</span>
-    </div>
-
-    <!-- USER STATISTICS -->
-    <div class="report-stats-grid">
-
-        <div class="report-stat-card">
-            <span>Total Users</span>
-            <h3 id="totalUsers">0</h3>
-        </div>
-
-        <div class="report-stat-card">
-            <span>Administrators</span>
-            <h3 id="adminCount">0</h3>
-        </div>
-
-        <div class="report-stat-card">
-            <span>Security Analysts</span>
-            <h3 id="analystCount">0</h3>
-        </div>
-
-        <div class="report-stat-card">
-            <span>Viewers</span>
-            <h3 id="viewerCount">0</h3>
-        </div>
-
-    </div>
-
-    <!-- CREATE USER -->
-    <div class="report-generator">
-
-        <div>
-            <p class="eyebrow">ACCOUNT MANAGEMENT</p>
-            <h3>Create New User</h3>
-            <p>Add a new user and assign their system permissions.</p>
-        </div>
-
-        <span class="shield-symbol">👤</span>
-
-    </div>
-
-    <form id="createUserForm" class="user-create-form">
-
-        <div class="user-form-grid">
-
-            <div>
-                <label for="newUserName">Full Name</label>
-                <input
-                    type="text"
-                    id="newUserName"
-                    placeholder="Enter full name"
-                    required
-                >
-            </div>
-
-            <div>
-                <label for="newUserEmail">Email Address</label>
-                <input
-                    type="email"
-                    id="newUserEmail"
-                    placeholder="Enter email address"
-                    required
-                >
-            </div>
-
-            <div>
-                <label for="newUserPassword">Password</label>
-                <input
-                    type="password"
-                    id="newUserPassword"
-                    placeholder="Minimum 8 characters"
-                    minlength="8"
-                    required
-                >
-            </div>
-
-            <div>
-                <label for="newUserRole">User Role</label>
-                <select id="newUserRole" required>
-                    <option value="">Select role</option>
-                    <option value="Admin">Admin</option>
-                    <option value="Security Analyst">Security Analyst</option>
-                    <option value="Viewer">Viewer</option>
-                </select>
-            </div>
-
-        </div>
-
-        <button type="submit" id="createUserButton">
-            + Create User
-        </button>
-
-        <p id="userFormMessage" role="status"></p>
-
-    </form>
-
-    <!-- REGISTERED USERS -->
-    <div class="incident-management">
-
-        <div class="panel-heading">
-            <div>
-                <p class="eyebrow">ACCESS DIRECTORY</p>
-                <h2>Registered Users</h2>
-            </div>
-
-            <button type="button" id="refreshUsersBtn">
-                ↻ Refresh
+            <button type="button" id="refreshAuditBtn">
+                ↻ Refresh Logs
             </button>
-        </div>
 
-        <div class="event-table-wrapper">
+            <div style="overflow-x:auto; margin-top:20px;">
 
-            <table class="event-history-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Role</th>
+                            <th>Action</th>
+                            <th>Details</th>
+                            <th>IP Address</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
 
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Role</th>
-                        <th>Created At</th>
-                    </tr>
-                </thead>
+                    <tbody id="auditLogsTableBody">
+                        <tr>
+                            <td colspan="7">Loading audit logs...</td>
+                        </tr>
+                    </tbody>
+                </table>
 
-                <tbody id="usersTableBody">
-                    <tr>
-                        <td colspan="5">Loading users...</td>
-                    </tr>
-                </tbody>
+            </div>
 
-            </table>
+        </section>
 
-        </div>
-
-    </div>
-
-</section>
-<section class="panel" id="audit-log">
-
-    <h2>📋 Security Audit Log</h2>
-    <p>Track user activities and security-related actions.</p>
-
-    <button id="refreshAuditBtn">↻ Refresh Logs</button>
-
-    <div style="overflow-x:auto; margin-top:20px;">
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>User</th>
-                    <th>Role</th>
-                    <th>Action</th>
-                    <th>Details</th>
-                    <th>IP Address</th>
-                    <th>Timestamp</th>
-                </tr>
-            </thead>
-
-            <tbody id="auditLogsTableBody">
-                <tr>
-                    <td colspan="7">Loading audit logs...</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-
-</section>
         <!-- FOOTER -->
         <footer>
             CYBERSHIELD © 2026 |

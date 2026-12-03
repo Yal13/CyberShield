@@ -2150,3 +2150,153 @@ html {
     color: #58e6ff;
     font-weight: 600;
 }
+
+/* =========================================
+   CYBERSHIELD LIVE PACKET MONITORING
+========================================= */
+
+.live-packet-section {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(0, 220, 255, 0.2);
+}
+
+.packet-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0;
+}
+
+.packet-btn {
+    padding: 11px 18px;
+    border: 1px solid rgba(0, 220, 255, 0.35);
+    border-radius: 8px;
+    background: rgba(0, 220, 255, 0.08);
+    color: #e7faff;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.packet-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.start-btn {
+    background: rgba(0, 220, 150, 0.13);
+    border-color: #00dc96;
+}
+
+.stop-btn {
+    background: rgba(255, 65, 90, 0.12);
+    border-color: #ff415a;
+}
+
+.refresh-btn {
+    background: rgba(0, 180, 255, 0.12);
+}
+
+.packet-message {
+    color: #9eb5c9;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.packet-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.packet-stat-card,
+.packet-analysis-card,
+.packet-table-card {
+    background: rgba(12, 25, 48, 0.8);
+    border: 1px solid rgba(0, 220, 255, 0.17);
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.packet-stat-card span {
+    display: block;
+    color: #91a9c0;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.packet-stat-card strong {
+    color: #00e5ff;
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+.packet-analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.packet-analysis-card h3 {
+    color: #dffaff;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.packet-analysis-card p {
+    color: #a9bed0;
+    font-size: 13px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.packet-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.packet-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    font-size: 12px;
+}
+
+.packet-table th,
+.packet-table td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(150, 190, 220, 0.12);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.packet-table th {
+    color: #00e5ff;
+    background: rgba(0, 180, 255, 0.06);
+}
+
+.packet-table td {
+    color: #d1e0ee;
+}
+
+.packet-table tr:hover td {
+    background: rgba(0, 200, 255, 0.05);
+}
+
+.empty-packets {
+    text-align: center !important;
+    color: #91a9c0 !important;
+    padding: 25px !important;
+}
+
+@media (max-width: 600px) {
+    .packet-controls {
+        flex-direction: column;
+    }
+
+    .packet-btn {
+        width: 100%;
+    }
+}

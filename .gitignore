@@ -8,3 +8,5 @@ database/*.db
 database/*.sqlite
 database/*.sqlite3
 reports/
+backup/
+test_live_monitor.py

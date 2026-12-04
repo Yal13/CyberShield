@@ -2283,31 +2283,32 @@ console.log("CyberShield Audit Log Module Loaded");
         }
     }
 
-    async function refreshPacketMonitor() {
 
-        try {
+async function refreshPacketMonitor() {
+    try {
+        const response = await fetch(
+            "/api/network-monitor/status"
+        );
 
-            const response = await fetch(
-                "/api/network-monitor/status"
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(
+                data.message || "Unable to get monitor status."
             );
-
-            const data = await response.json();
-
-            if (!response.ok || !data.success) {
-                throw new Error(data.message || "Unable to get monitor status.");
-            }
-
-            renderStatistics(data.status);
-
-            await loadPacketEvents();
-
-        } catch (error) {
-
-            console.error("Network monitor error:", error);
-            showMessage(error.message);
-
         }
+
+        // Update statistics cards and monitoring status
+        renderStatistics(data.status);
+
+        // Update captured packets table
+        await loadPacketEvents();
+
+    } catch (error) {
+        console.error("Network monitor error:", error);
+        showMessage(error.message);
     }
+}
 
     async function startMonitoring() {
 
@@ -2330,7 +2331,7 @@ console.log("CyberShield Audit Log Module Loaded");
                 throw new Error(data.message || "Unable to start monitoring.");
             }
 
-            renderStatistics(data.status);
+        
             showMessage(data.message);
 
             await refreshPacketMonitor();
@@ -2369,7 +2370,7 @@ console.log("CyberShield Audit Log Module Loaded");
                 throw new Error(data.message || "Unable to stop monitoring.");
             }
 
-            renderStatistics(data.status);
+        
             showMessage(data.message);
 
             await loadPacketEvents();

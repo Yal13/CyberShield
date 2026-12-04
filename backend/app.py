@@ -1,4 +1,4 @@
-
+﻿
 from flask import (
     Flask,
     jsonify,
@@ -29,6 +29,9 @@ from database import (
     create_user,
     authenticate_user,
     get_users,
+    save_network_packets,
+    get_network_packets,
+    get_network_packet_statistics,
     save_audit_log,
     get_audit_logs
 )
@@ -191,6 +194,71 @@ def roles_required(*allowed_roles):
         return wrapper
 
     return decorator
+
+# ======================================================
+# REMOTE SENSOR API
+# ======================================================
+
+sensor_state = {
+    "command": "stop",
+    "running": False,
+    "last_seen": None
+}
+
+
+def verify_sensor_token():
+    expected_token = os.environ.get("CYBERSHIELD_AGENT_TOKEN", "")
+    auth_header = request.headers.get("Authorization", "")
+    supplied_token = auth_header.replace("Bearer ", "", 1)
+
+    return (
+        bool(expected_token)
+        and secrets.compare_digest(supplied_token, expected_token)
+    )
+
+
+@app.route("/api/agent/heartbeat", methods=["POST"])
+def agent_heartbeat():
+    if not verify_sensor_token():
+        return jsonify({"success": False, "message": "Unauthorized"}), 401
+
+    data = request.get_json(silent=True) or {}
+
+    sensor_state["running"] = bool(data.get("running", False))
+    sensor_state["last_seen"] = datetime.now().isoformat()
+
+    return jsonify({"success": True})
+
+
+@app.route("/api/agent/command", methods=["GET"])
+def agent_command():
+    if not verify_sensor_token():
+        return jsonify({"success": False, "message": "Unauthorized"}), 401
+
+    return jsonify({
+        "success": True,
+        "command": sensor_state["command"]
+    })
+
+
+@app.route("/api/agent/packets", methods=["POST"])
+def agent_packets():
+    if not verify_sensor_token():
+        return jsonify({"success": False, "message": "Unauthorized"}), 401
+
+    data = request.get_json(silent=True) or {}
+    packet_list = data.get("packets", [])
+
+    if not isinstance(packet_list, list):
+        return jsonify({"success": False, "message": "Invalid packets"}), 400
+
+    saved = save_network_packets(packet_list)
+
+    return jsonify({
+        "success": True,
+        "saved": saved
+    })
+
 def record_audit(action, details=""):
     user = session.get("user", {})
 
@@ -1350,12 +1418,40 @@ def api_audit_logs():
 # CYBERSHIELD - LIVE NETWORK MONITORING API
 # ======================================================
 
+
 @app.route("/api/network-monitor/status", methods=["GET"])
 @login_required
 def network_monitor_status():
+
+    stats = get_network_packet_statistics()
+    packets = get_network_packets(5000)
+
+    total_bytes = sum(
+        int(p.get("packet_size") or 0) for p in packets
+    )
+
+    top_ports = {}
+
+    for packet in packets:
+        port = packet.get("destination_port")
+        if port is not None:
+            port = str(port)
+            top_ports[port] = top_ports.get(port, 0) + 1
+
+    top_ports = dict(
+        sorted(top_ports.items(), key=lambda x: x[1], reverse=True)[:10]
+    )
+
     return jsonify({
         "success": True,
-        "status": network_monitor.get_status()
+        "status": {
+            "running": sensor_state["running"],
+            "total_packets": stats["total_packets"],
+            "total_bytes": total_bytes,
+            "protocols": stats["protocols"],
+            "top_sources": stats["top_sources"],
+            "top_ports": top_ports
+        }
     })
 
 
@@ -1363,37 +1459,36 @@ def network_monitor_status():
 @login_required
 @roles_required("Admin", "Security Analyst")
 def start_network_monitor():
-    success, message = network_monitor.start()
 
-    if success:
-        record_audit("NETWORK_MONITOR_STARTED", message)
+    sensor_state["command"] = "start"
+
+    record_audit("NETWORK_MONITOR_STARTED", "Remote sensor start requested")
 
     return jsonify({
-        "success": success,
-        "message": message,
-        "status": network_monitor.get_status()
-    }), 200 if success else 400
+        "success": True,
+        "message": "Start command sent to remote sensor"
+    })
 
 
 @app.route("/api/network-monitor/stop", methods=["POST"])
 @login_required
 @roles_required("Admin", "Security Analyst")
 def stop_network_monitor():
-    success, message = network_monitor.stop()
 
-    if success:
-        record_audit("NETWORK_MONITOR_STOPPED", message)
+    sensor_state["command"] = "stop"
+
+    record_audit("NETWORK_MONITOR_STOPPED", "Remote sensor stop requested")
 
     return jsonify({
-        "success": success,
-        "message": message,
-        "status": network_monitor.get_status()
-    }), 200 if success else 400
+        "success": True,
+        "message": "Stop command sent to remote sensor"
+    })
 
 
 @app.route("/api/network-monitor/events", methods=["GET"])
 @login_required
 def network_monitor_events():
+
     try:
         limit = int(request.args.get("limit", 100))
         limit = max(1, min(limit, 500))
@@ -1402,8 +1497,9 @@ def network_monitor_events():
 
     return jsonify({
         "success": True,
-        "events": network_monitor.get_events(limit)
+        "events": get_network_packets(limit)
     })
+
 
 if __name__ == "__main__":
 
@@ -1417,5 +1513,6 @@ if __name__ == "__main__":
     app.run(
         host="127.0.0.1",
         port=5001,
-        debug=True
+        debug=True,
+        use_reloader=False
     )
